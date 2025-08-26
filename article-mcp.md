@@ -62,7 +62,7 @@ AI tries to construct queries DSL itself to find IP
             "relation": "eq"
         },
         "max_score": None,
-        "hits": [<NO DATA FOUND>]
+        "hits": []
     }
 }
 ```
@@ -205,7 +205,7 @@ Let's see a sample of these logs to understand their structure:
                             "vol": "1479696651",
                         },
                     },
-                    "message": "83.149.9.216 - - [17/May/2015:10:05:03 +0000] "GET /presentations/logstash-monitorama-2013/images/kibana-search.png HTTP/1.1" 200 203023 "http://semicomplete.com/presentations/logstash-monitorama-2013/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/32.0.1700.77 Safari/537.36"",
+                    "message": "83.149.9.216 - - [17/May/2015:10:05:03 +0000] \"GET /presentations/logstash-monitorama-2013/images/kibana-search.png HTTP/1.1\" 200 203023 \"http://semicomplete.com/presentations/logstash-monitorama-2013/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/32.0.1700.77 Safari/537.36\"",
                 },
             }
         ],
@@ -231,19 +231,12 @@ When connected to Elasticsearch, an MCP server allows an agent to explore, query
 Elastic maintains an experimental MCP server that connects agents directly to your Elasticsearch data[11]. When you run this server, you unlock a set of tools that Claude or other MCP clients can call:
 
 | Tool | Description |
-
 | --- | --- |
-
-| list_indices | List all available Elasticsearch indices |
-
-| get_mappings | Retrieve field mappings for a specific index |
-
-| search | Perform a search using Query DSL |
-
-| esql | Execute an **ES |
-
-| get_shards | Get shard information for indices |
-
+| list_indices | List all available Elasticsearch indices. |
+| get_mappings | Retrieve field mappings for a specific index. |
+| search | Perform a search using Query DSL. |
+| esql | Execute Elasticsearch SQL (ESQL) or SQL-like queries and return tabular results. |
+| get_shards | Get shard and shard allocation information for indices. |
 These tools are exposed over MCP’s supported transports (stdio, streamable‑HTTP and, optionally, SSE). The server is distributed as a Docker image (docker.elastic.co/mcp/elasticsearch), and you configure it via environment variables—ES_URL for your cluster URL, plus either ES_API_KEY or basic auth credentials. Running the container in stdio mode looks like this:
 
 ```sh
@@ -291,7 +284,7 @@ When you start a conversation in Claude, the agent automatically connects to thi
 
 ### A code‑centric example
 
-If you prefer the command line over GUIs, you can interact with an MCP server programmatically. The following Python snippet uses the mcp‑client library (a work‑in‑progress example) to run the list_indices and search tools directly. This code assumes the server is reachable via the streamable‑HTTP endpoint at http://localhost:8080/mcp:
+If you prefer the command line over GUIs, you can interact with an MCP server programmatically. The following Python snippet uses the mcp‑client library (a work‑in‑progress example) to run the list_indices and search tools directly. This code assumes the server is reachable via the streamable‑HTTP endpoint at http://localhost:8080/mcp
 
 ``` python
 import asynciofrom mcp_client import MCPClient  # hypothetical client libraryasync
@@ -330,9 +323,9 @@ In a production agent, the model would generate the JSON DSL query on your behal
 
 ## Conclusion
 
-For developers who dread writing verbose Query DSL, MCP + Elasticsearch is a game changer. It lets you chat with your indices through a standardised interface, while still giving you the full power of the underlying API. MCP is open, extensible and language‑agnostic; the reference servers show how to hook up everything from file systems to Git repositories. The experimental Elasticsearch server exposes useful tools like list_indices, get_mappings and search[21], making it trivial to explore data in real time.
+For developers who dread writing verbose Query DSL, MCP + Elasticsearch is a game changer. It lets you chat with your indices through a standardised interface, while still giving you the full power of the underlying API. MCP is open, extensible and language‑agnostic; the reference servers show how to hook up everything from file systems to Git repositories. The experimental Elasticsearch server exposes useful tools like list_indices, get_mappings and search, making it trivial to explore data in real time.
 
-The technology is still young—Elastic’s server is marked as experimental[18]—but the direction is clear. By treating AI models as first‑class clients of our systems, we can build workflows that blend search, analytics and execution without friction. If you’re tired of crafting DSL queries by hand, give MCP a try. Plug your model into your data and start asking questions the way humans do.
+The technology is still young—Elastic’s server is marked as experimental —but the direction is clear. By treating AI models as first‑class clients of our systems, we can build workflows that blend search, analytics and execution without friction. If you’re tired of crafting DSL queries by hand, give MCP a try. Plug your model into your data and start asking questions the way humans do.
 
 ## References
 
